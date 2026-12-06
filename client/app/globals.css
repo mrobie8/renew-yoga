@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Colors only: change a hex here and every page follows */
+@theme {
+  --color-brand-lime: #9fc764;
+  --color-surface-charcoal: #16191d;
+  --color-on-surface-charcoal: #f2f4f0;
+
+  --color-light-primary: #526b3d;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #e7ede2;
+  --color-light-on-primary-container: #2c3b20;
+  --color-light-secondary: #1c201e;
+  --color-light-on-secondary: #fcfcfa;
+  --color-light-error: #ba1a1a;
+  --color-light-surface: #fcfcfa;
+  --color-light-surface-container-low: #f2f4f0;
+  --color-light-surface-container: #e7ede2;
+  --color-light-surface-container-high: #dde2da;
+  --color-light-on-surface: #1c201e;
+  --color-light-on-surface-variant: #57605b;
+  --color-light-outline-variant: #dde2da;
+  --color-light-scrim: #16191d;
+
+  --color-dark-on-surface-variant: #dde2da;
+  --color-dark-outline-variant: #3f4844;
 }
 
+/* Font families, loaded in layout.tsx with next/font */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --font-display: var(--font-dm-serif), serif; */
+  --font-display: var(--font-inter), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-red-hat-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.mandala-fixed {
+  background-image:
+    linear-gradient(rgba(22, 25, 29, 0.78), rgba(22, 25, 29, 0.84)),
+    url("/images/mandala.png");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size:
+    cover,
+    60vw auto;
+  background-position:
+    center,
+    right center;
 }

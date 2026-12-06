@@ -1,0 +1,29 @@
+import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function UsersDao() {
+  const findAllUsers = () => model.find();
+  const findUsersByRole = (role) => model.find({ role });
+  const findUserById = (userId) => model.findById(userId);
+  const findUserByUsername = (username) => model.findOne({ username });
+  const findUserByCredentials = (username, password) =>
+    model.findOne({ username, password });
+  const createUser = (user) => {
+    const newUser = { ...user, _id: uuidv4() };
+    return model.create(newUser);
+  };
+  const updateUser = (userId, user) =>
+    model.updateOne({ _id: userId }, { $set: user });
+  const deleteUser = (userId) => model.deleteOne({ _id: userId });
+
+  return {
+    findAllUsers,
+    findUsersByRole,
+    findUserById,
+    findUserByUsername,
+    findUserByCredentials,
+    createUser,
+    updateUser,
+    deleteUser,
+  };
+}
