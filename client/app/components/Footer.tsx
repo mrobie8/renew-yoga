@@ -28,6 +28,7 @@ export default function Footer() {
           <Link href="/privacy" className="hover:text-brand-lime">
             Privacy Policy
           </Link>
+          <Link href="/project" className="hover:text-brand-lime">About This Project</Link>
           <span>© {new Date().getFullYear()} Renew Yoga</span>
           <a
             href="https://www.facebook.com/RenewYogaa/"

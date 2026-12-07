@@ -351,6 +351,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* Project info link (required by the course) */}
+      <section className="bg-light-surface-container-low border-t border-light-outline-variant">
+        <div className="max-w-[1152px] mx-auto px-[32px] py-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]">
+          <p className="font-body text-[15px] leading-[24px] text-light-on-surface-variant">
+            This site is a CS 4550 final project.
+          </p>
+          <Button href="/project" variant="outline">
+            About This Project
+          </Button>
+        </div>
+      </section>
     </main>
   );
 }
