@@ -138,7 +138,7 @@ export default function ProfilePage() {
     <main>
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>My Profile</span>
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">
             {currentUser.firstName} {currentUser.lastName}
@@ -159,7 +159,7 @@ export default function ProfilePage() {
       </section>
 
       <section className="bg-light-surface-container-low">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-start">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-start">
           {/* Edit form */}
           <form onSubmit={save} className={`${CARD} lg:col-span-7`}>
             <h2 className={CARD_TITLE}>Personal Information</h2>

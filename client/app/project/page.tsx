@@ -8,7 +8,7 @@ export default function ProjectInfoPage() {
     <main className="flex-1 flex flex-col">
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>CS 4550 Final Project</span>
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">About This Project</h1>
           <p className="font-body text-[15px] leading-[24px] text-on-surface-charcoal/85 max-w-[65ch]">
@@ -18,7 +18,7 @@ export default function ProjectInfoPage() {
       </section>
 
       <section className="flex-1 bg-light-surface-container-low">
-        <div className="max-w-[760px] mx-auto px-[32px] py-[64px]">
+        <div className="max-w-[760px] mx-auto px-[16px] sm:px-[32px] py-[64px]">
           <dl className="bg-light-surface rounded-[12px] border border-light-outline-variant p-[32px] flex flex-col gap-[24px]">
             <div className="flex flex-col gap-[4px]">
               <dt className={LABEL}>Team</dt>

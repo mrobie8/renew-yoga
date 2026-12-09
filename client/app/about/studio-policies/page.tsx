@@ -15,7 +15,7 @@ export default function StudioPoliciesPage() {
   return (
     <main>
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>
             Welcome to Renew Yoga
           </span>
@@ -29,7 +29,7 @@ export default function StudioPoliciesPage() {
       </section>
 
       <section className="bg-light-surface">
-        <div className="max-w-[1152px] mx-auto px-[32px] divide-y divide-light-outline-variant">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] divide-y divide-light-outline-variant">
           <div className={ROW}>
             <h2 className={HEADING}>Before you come to the studio</h2>
             <div className={CONTENT}>

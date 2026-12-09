@@ -13,7 +13,7 @@ export default function OurStoryPage() {
     <main>
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>About Renew Yoga</span>
           <h1 className="font-display text-[32px] leading-[40px] tracking-[-0.25px] md:text-[56px] md:leading-[64px] md:tracking-[-0.5px]">
             Our Story
@@ -23,7 +23,7 @@ export default function OurStoryPage() {
 
       {/* Welcome + studio benefits */}
       <section className="bg-light-surface">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-start">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-start">
           <div className="lg:col-span-5 flex flex-col gap-[16px]">
             {/* <span className={`${EYEBROW} text-light-primary`}>The Studio</span> */}
             <h2 className={`${HEADING} text-balance`}>

@@ -23,17 +23,6 @@ export default function Footer() {
             info@renewyoga.net
           </a>
         </p>
-
-        <nav
-          aria-label="Footer"
-          className="flex flex-wrap justify-center gap-x-[24px] gap-y-[8px] font-body text-[14px] leading-[20px] font-semibold text-on-surface-charcoal/90"
-        >
-          <Link href="/classes/schedule" className={QUICK_LINK}>Class Schedule</Link>
-          <Link href="/classes/pricing" className={QUICK_LINK}>Pricing</Link>
-          <Link href="/about/our-team" className={QUICK_LINK}>Meet Our Team</Link>
-          <Link href="/search" className={QUICK_LINK}>Poses</Link>
-          <Link href="/contact" className={QUICK_LINK}>Contact Us</Link>
-        </nav>
       </div>
 
       {/* Bottom bar: copyright and small links on the left, social icons on the right */}

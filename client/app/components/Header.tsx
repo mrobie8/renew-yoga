@@ -72,14 +72,21 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
-      <div className="max-w-[1280px] mx-auto px-[32px] py-[16px] flex items-center justify-between gap-[16px]">
+      <div className="max-w-[1280px] mx-auto px-[16px] sm:px-[32px] py-[16px] flex items-center justify-between gap-[16px]">
         <Link href="/" className="shrink-0">
+          <Image
+            src="/images/logo-icon.png"
+            alt="Renew Yoga"
+            width={40}
+            height={40}
+            className="h-[36px] w-auto sm:hidden"
+          />
           <Image
             src="/images/logo.png"
             alt="Renew Yoga"
             width={216}
             height={40}
-            className="h-[40px] w-auto"
+            className="hidden sm:block h-[40px] w-auto"
           />
         </Link>
 
@@ -161,21 +168,25 @@ export default function Header() {
               >
                 <IoPersonCircleSharp size={36} />
               </Link>
-              <Button variant="outline" onClick={signout}>
-                Log Out
-              </Button>
+              <div className="hidden sm:block">
+                <Button variant="outline" onClick={signout}>
+                  Log Out
+                </Button>
+              </div>
             </>
           ) : (
-            <Button href="/login" variant="charcoal">
-              Log In / Sign Up
-            </Button>
+            <div className="hidden sm:block">
+              <Button href="/login" variant="charcoal">
+                Log In / Sign Up
+              </Button>
+            </div>
           )}
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="min-[1000]:hidden p-[10px] rounded-[8px] text-light-on-surface hover:bg-light-surface-container"
+            className="min-[1000px]:hidden p-[10px] rounded-[8px] text-light-on-surface hover:bg-light-surface-container"
           >
             {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
@@ -186,9 +197,9 @@ export default function Header() {
       {menuOpen && (
         <nav
           aria-label="Mobile"
-          className="min-[1000]:hidden border-t border-light-outline-variant bg-light-surface"
+          className="min-[1000px]:hidden border-t border-light-outline-variant bg-light-surface"
         >
-          <div className="max-w-[1280px] mx-auto px-[32px] py-[8px] flex flex-col">
+          <div className="max-w-[1280px] mx-auto px-[16px] sm:px-[32px] py-[8px] flex flex-col">
             {NAV_ITEMS.map((item) =>
               item.children ? (
                 <div key={item.label} className="py-[8px]">
@@ -229,6 +240,56 @@ export default function Header() {
                 </Link>
               ),
             )}
+            {/* Account section */}
+            <div className="mt-[8px] pt-[16px] pb-[8px] border-t border-light-outline-variant flex flex-col gap-[4px]">
+              {currentUser ? (
+                <>
+                  {currentUser.role === "TEACHER" && (
+                    <Link
+                      href="/teach"
+                      onClick={() => setMenuOpen(false)}
+                      className={`py-[12px] ${LINK} ${color(isActive("/teach"))}`}
+                    >
+                      Teach
+                    </Link>
+                  )}
+                  {currentUser.role === "STUDENT" && (
+                    <Link
+                      href="/bookings"
+                      onClick={() => setMenuOpen(false)}
+                      className={`py-[12px] ${LINK} ${color(isActive("/bookings"))}`}
+                    >
+                      My Bookings
+                    </Link>
+                  )}
+                  <Link
+                    href="/profile"
+                    onClick={() => setMenuOpen(false)}
+                    className={`py-[12px] ${LINK} ${color(isActive("/profile"))}`}
+                  >
+                    My Profile
+                  </Link>
+                  <div className="pt-[8px]">
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        signout();
+                      }}
+                    >
+                      Log Out
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <div className="pt-[8px]">
+                  <Button href="/login" variant="charcoal" className="w-full">
+                    Log In / Sign Up
+                  </Button>
+                </div>
+              )}
+            </div>
           </div>
         </nav>
       )}

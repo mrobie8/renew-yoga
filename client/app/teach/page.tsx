@@ -1,24 +1,25 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Button from "../components/Button";
 import { useAccountContext } from "../account/AccountContext";
 import * as client from "../classes/client";
 import type { ClassSession, RosterStudent } from "../classes/client";
 import { formatDay, formatTime } from "../lib/format";
-import Link from "next/dist/client/link";
 
 const EYEBROW =
   "font-body text-[12px] leading-[16px] tracking-[0.75px] font-semibold uppercase";
 const CARD =
-  "bg-light-surface rounded-[12px] border border-light-outline-variant p-[32px] flex flex-col gap-[16px]";
-const CARD_TITLE = "font-display text-[28px] leading-[36px]";
-const FIELD = "flex flex-col gap-[4px]";
+  "bg-light-surface rounded-[12px] border border-light-outline-variant p-[20px] sm:p-[32px] flex flex-col gap-[12px] sm:gap-[16px]";
+const CARD_TITLE =
+  "font-display text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px]";
+const FIELD = "flex flex-col gap-[4px] min-w-0";
 const LABEL = `${EYEBROW} text-light-on-surface-variant`;
 const INPUT =
-  "w-full rounded-[8px] border border-light-outline-variant bg-light-surface px-[16px] py-[10px] font-body text-[15px] leading-[24px] focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30";
+  "w-full min-w-0 rounded-[8px] border border-light-outline-variant bg-light-surface px-[12px] sm:px-[16px] py-[10px] font-body text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-primary/30";
 const BODY =
-  "font-body text-[15px] leading-[24px] text-light-on-surface-variant";
+  "font-body text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] text-light-on-surface-variant";
 const SMALL_LINK =
   "font-body text-[13px] leading-[20px] font-semibold hover:underline";
 const EMPTY_FORM = {
@@ -148,7 +149,7 @@ export default function TeachPage() {
 
   if (loading || !isTeacher) {
     return (
-      <main className="flex-1 max-w-[1152px] mx-auto px-[32px] py-[64px]">
+      <main className="flex-1 max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[40px] sm:py-[64px]">
         <p className={BODY}>Loading…</p>
       </main>
     );
@@ -158,7 +159,7 @@ export default function TeachPage() {
     <main className="flex-1 flex flex-col">
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>Teach</span>
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">
             My Classes
@@ -167,7 +168,7 @@ export default function TeachPage() {
       </section>
 
       <section className="flex-1 bg-light-surface-container-low">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[32px] items-start">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[32px] sm:py-[64px] grid grid-cols-1 lg:grid-cols-12 gap-[24px] sm:gap-[32px] items-start">
           {/* Add / edit form */}
           <form onSubmit={save} className={`${CARD} lg:col-span-5`}>
             <h2 className={CARD_TITLE}>
@@ -195,7 +196,7 @@ export default function TeachPage() {
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-[16px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px] sm:gap-[16px]">
               <div className={FIELD}>
                 <label htmlFor="date" className={LABEL}>
                   Date
@@ -228,7 +229,7 @@ export default function TeachPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-[16px]">
+            <div className="grid grid-cols-2 gap-[12px] sm:gap-[16px]">
               <div className={FIELD}>
                 <label htmlFor="duration" className={LABEL}>
                   Length (min)
@@ -270,14 +271,14 @@ export default function TeachPage() {
             </div>
 
             {message && (
-              <p className="font-body text-[15px] leading-[24px] text-light-primary">
+              <p className="font-body text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] text-light-primary">
                 {message}
               </p>
             )}
             {error && (
               <p
                 role="alert"
-                className="font-body text-[15px] leading-[24px] text-light-error"
+                className="font-body text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] text-light-error"
               >
                 {error}
               </p>
@@ -311,20 +312,20 @@ export default function TeachPage() {
                 return (
                   <div
                     key={session._id}
-                    className="py-[20px] grid grid-cols-1 sm:grid-cols-[104px_1fr_auto] gap-[8px] sm:gap-[24px] items-start"
+                    className="py-[14px] sm:py-[20px] grid grid-cols-1 sm:grid-cols-[104px_1fr_auto] gap-[6px] sm:gap-[24px] items-start"
                   >
-                    <div className="flex sm:flex-col gap-[8px] sm:gap-0 font-body text-[14px] leading-[20px] tabular-nums">
-                      <span className="text-light-on-surface">
+                    <div className="flex sm:flex-col gap-[8px] sm:gap-0 font-body text-[13px] leading-[18px] sm:text-[14px] sm:leading-[20px] tabular-nums">
+                      <span className="text-light-on-surface font-semibold sm:font-normal">
                         {formatDay(session.startsAt)}
                       </span>
                       <span className="text-light-on-surface-variant">
                         {formatTime(session.startsAt)}
                       </span>
                     </div>
-                    <div className="flex flex-col gap-[4px] min-w-0">
+                    <div className="flex flex-col gap-[2px] sm:gap-[4px] min-w-0">
                       <div className="flex flex-wrap items-center gap-[8px]">
                         <span
-                          className={`font-body text-[17px] leading-[24px] font-semibold ${
+                          className={`font-body text-[15px] leading-[22px] sm:text-[17px] sm:leading-[24px] font-semibold ${
                             isCancelled
                               ? "line-through text-light-on-surface-variant"
                               : ""
@@ -338,7 +339,7 @@ export default function TeachPage() {
                           </span>
                         )}
                       </div>
-                      <span className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">
+                      <span className="font-body text-[13px] leading-[18px] sm:text-[14px] sm:leading-[20px] text-light-on-surface-variant">
                         {session.durationMin} min ·{" "}
                         {roster.length === 0
                           ? "No bookings yet"
@@ -355,8 +356,8 @@ export default function TeachPage() {
                             ))}
                       </span>
                     </div>
-                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-[8px]">
-                      <span className="px-[10px] py-[2px] rounded-full bg-light-primary-container text-light-on-primary-container font-body text-[13px] leading-[20px] tabular-nums whitespace-nowrap">
+                    <div className="flex flex-wrap items-center gap-x-[16px] gap-y-[8px] pt-[4px] sm:pt-0 sm:flex-col sm:items-end sm:gap-[8px]">
+                      <span className="px-[10px] py-[2px] rounded-full bg-light-primary-container text-light-on-primary-container font-body text-[12px] leading-[18px] sm:text-[13px] sm:leading-[20px] tabular-nums whitespace-nowrap">
                         {roster.length} / {session.capacity} booked
                       </span>
                       <div className="flex gap-[12px]">

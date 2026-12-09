@@ -62,7 +62,7 @@ export default function BookingsPage() {
   return (
     <main className="flex-1 flex flex-col">
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">
             My Bookings
           </h1>
@@ -70,7 +70,7 @@ export default function BookingsPage() {
       </section>
 
       <section className="flex-1 bg-light-surface-container-low">
-        <div className="max-w-[1024px] mx-auto px-[32px] py-[48px] flex flex-col gap-[32px]">
+        <div className="max-w-[1024px] mx-auto px-[16px] py-[32px] sm:px-[32px] sm:py-[48px] flex flex-col gap-[32px]">
           <div className={CARD}>
             <h2 className="font-display text-[28px] leading-[36px]">
               Upcoming
@@ -127,7 +127,7 @@ export default function BookingsPage() {
                         onClick={() => cancel(booking)}
                         className="shrink-0 font-body text-[14px] leading-[20px] font-semibold underline text-light-on-surface-variant hover:text-light-error"
                       >
-                        Cancel booking
+                        Cancel
                       </button>
                     )}
                   </div>

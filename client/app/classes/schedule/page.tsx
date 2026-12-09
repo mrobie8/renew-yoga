@@ -66,15 +66,6 @@ export default function SchedulePage() {
     }
   };
 
-  const cancel = async (session: ClassSession) => {
-    if (!currentUser) return;
-    await client.cancelBooking(currentUser._id, session._id);
-    setBookedIds(bookedIds.filter((id) => id !== session._id));
-    setNotice(
-      `Your booking for ${session.title} on ${formatDay(session.startsAt)} was cancelled.`,
-    );
-  };
-
   // Group classes by day: [{ day: "Mon, Dec 7", sessions: [...] }, ...]
   const days: { day: string; sessions: ClassSession[] }[] = [];
   sessions.forEach((session) => {
@@ -91,7 +82,7 @@ export default function SchedulePage() {
     <main className="flex-1 flex flex-col">
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">
             Class Schedule
           </h1>
@@ -106,7 +97,7 @@ export default function SchedulePage() {
       </section>
 
       <section className="flex-1 bg-light-surface-container-low">
-        <div className="max-w-[1024px] mx-auto px-[32px] py-[48px] flex flex-col gap-[32px]">
+        <div className="max-w-[1024px] mx-auto px-[16px] py-[32px] sm:px-[32px] sm:py-[48px] flex flex-col gap-[32px]">
           {notice && (
             <p
               role="status"
@@ -130,7 +121,7 @@ export default function SchedulePage() {
 
           {days.map((group) => (
             <div key={group.day} className="flex flex-col gap-[8px]">
-              <h2 className="font-display text-[28px] leading-[36px]">
+              <h2 className="font-display text-[22px] leading-[30px] sm:text-[28px] sm:leading-[36px]">
                 {group.day}
               </h2>
 
@@ -141,19 +132,23 @@ export default function SchedulePage() {
                   return (
                     <div
                       key={session._id}
-                      className="px-[24px] py-[16px] grid grid-cols-[88px_1fr_auto] items-center gap-[16px]"
+                      className="px-[16px] py-[12px] sm:px-[24px] sm:py-[16px] grid grid-cols-[1fr_auto] sm:grid-cols-[88px_1fr_auto] items-center gap-[12px] sm:gap-[16px]"
                     >
-                      <span className="font-body text-[15px] leading-[24px] tabular-nums">
+                      <span className="hidden sm:block font-body text-[15px] leading-[24px] tabular-nums">
                         {formatTime(session.startsAt)}
                       </span>
 
-                      <div className="flex flex-col">
+                      <div className="flex flex-col min-w-0">
+                        {/* Phones: time above the class name */}
+                        <span className="sm:hidden font-body text-[13px] leading-[18px] font-semibold text-light-primary tabular-nums">
+                          {formatTime(session.startsAt)}
+                        </span>
                         <span
-                          className={`font-body text-[17px] leading-[28px] font-semibold ${isCancelled ? "line-through text-light-on-surface-variant" : ""}`}
+                          className={`font-body text-[15px] leading-[22px] sm:text-[17px] sm:leading-[28px] font-semibold ${isCancelled ? "line-through text-light-on-surface-variant" : ""}`}
                         >
                           {session.title}
                         </span>
-                        <span className="font-body text-[14px] leading-[20px] text-light-on-surface-variant">
+                        <span className="font-body text-[13px] leading-[18px] sm:text-[14px] sm:leading-[20px] text-light-on-surface-variant">
                           {session.teacher ? (
                             <>
                               with{" "}
@@ -180,13 +175,14 @@ export default function SchedulePage() {
                           </span>
                         ) : currentUser?.role ===
                           "TEACHER" ? null : isBooked ? (
-                          <span className="inline-flex items-center justify-center min-h-[44px] px-[24px] py-[10px] rounded-[8px] border border-light-primary bg-light-primary text-light-on-primary font-body text-[14px] leading-[20px] tracking-[0.25px] font-semibold">
+                          <span className="inline-flex items-center justify-center min-h-[40px] px-[16px] py-[6px] rounded-[8px] border border-light-primary bg-light-primary text-light-on-primary font-body text-[13px] leading-[20px] tracking-[0.25px] font-semibold">
                             Booked
                           </span>
                         ) : (
                           <Button
                             variant="outline"
                             onClick={() => book(session)}
+                            size="sm"
                           >
                             Book
                           </Button>

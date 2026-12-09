@@ -24,7 +24,7 @@ export default function OurTeamPage() {
     <main>
       {/* Title band */}
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>Our Instructors</span>
           <h1 className="font-display text-[32px] leading-[40px] tracking-[-0.25px] md:text-[56px] md:leading-[64px] md:tracking-[-0.5px]">
             Meet Our Team
@@ -34,7 +34,7 @@ export default function OurTeamPage() {
 
       {/* Team grid */}
       <section className="bg-light-surface-container-low">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[64px]">
           {teachers.length === 0 && <p className={BODY}>Loading our team…</p>}
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]">

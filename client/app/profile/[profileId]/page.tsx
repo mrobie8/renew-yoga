@@ -101,7 +101,7 @@ export default function PublicProfilePage() {
     return (
       <main className="flex-1 flex flex-col">
         <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-          <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+          <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
             <span className={`${EYEBROW} text-brand-lime`}>
               {user.title || "Teacher"}
             </span>
@@ -112,7 +112,7 @@ export default function PublicProfilePage() {
         </section>
 
         <section className="flex-1 bg-light-surface">
-          <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] grid grid-cols-1 md:grid-cols-12 gap-[48px] items-start">
+          <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[64px] grid grid-cols-1 md:grid-cols-12 gap-[48px] items-start">
             {user.image && (
               <div className="md:col-span-4 md:sticky md:top-[104px] rounded-[12px] overflow-hidden border border-light-outline-variant">
                 <Image
@@ -193,7 +193,7 @@ export default function PublicProfilePage() {
   return (
     <main className="flex-1 flex flex-col">
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           <span className={`${EYEBROW} text-brand-lime`}>Student</span>
           <h1 className="font-display text-[32px] leading-[40px] md:text-[56px] md:leading-[64px]">
             {user.firstName} {user.lastName}
@@ -207,7 +207,7 @@ export default function PublicProfilePage() {
       </section>
 
       <section className="flex-1 bg-light-surface-container-low">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[48px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[32px] sm:px-[32px] sm:py-[48px]">
           {!currentUser ? (
             // Not logged in: name only
             <div className={`${CARD} max-w-[480px]`}>

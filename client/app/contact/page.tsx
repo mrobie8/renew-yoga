@@ -29,7 +29,7 @@ export default function ContactPage() {
   return (
     <main>
       <section className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] flex flex-col items-start gap-[8px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] py-[40px] sm:px-[32px] sm:py-[64px] flex flex-col items-start gap-[8px]">
           {/* <span className={`${EYEBROW} text-brand-lime`}>Vinnin Square, Salem</span> */}
           <h1 className="font-display text-[32px] leading-[40px] tracking-[-0.25px] md:text-[56px] md:leading-[64px] md:tracking-[-0.5px]">
             Contact Us
@@ -38,7 +38,7 @@ export default function ContactPage() {
       </section>
 
       <section className="bg-light-surface-container-low">
-        <div className="max-w-[1152px] mx-auto px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-2 gap-[32px]">
+        <div className="max-w-[1152px] mx-auto px-[16px] sm:px-[32px] py-[64px] grid grid-cols-1 lg:grid-cols-2 gap-[32px]">
           <article className="mandala-fixed bg-surface-charcoal text-on-surface-charcoal rounded-[12px] p-[32px] flex flex-col justify-between gap-[24px]">
             <div className="flex flex-col gap-[8px]">
               {/* <span className={`${EYEBROW} text-brand-lime`}>Studio Directions</span> */}
