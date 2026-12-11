@@ -228,7 +228,7 @@ export default function PublicProfilePage() {
               {/* Teachers only: contact and waiver */}
               {viewerIsTeacher && (
                 <div className={CARD}>
-                  <h2 className={CARD_TITLE}>Contact &amp; Waiver</h2>
+                  <h2 className={CARD_TITLE}>Student Information</h2>
                   <dl className="flex flex-col gap-[12px]">
                     <div>
                       <dt
